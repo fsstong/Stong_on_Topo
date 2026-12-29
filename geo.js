@@ -3,6 +3,10 @@ const MI=1609.344;let T,P,adj;
 const KIND={place:['Place','★'],start:['Start','►'],end:['End','■'],camp:['Camp','⌂'],water:['Water','≈'],junction:['Trail junction','Y'],bridge:['Bridge','∩'],ford:['Wet crossing','×≈'],pass:['Pass',')('],summit:['Summit','▲'],low:['Low point (valley, gorge)','▼'],view:['View','◉'],hazard:['Hazard','!'],parking:['Parking','P'],gps:['GPS point','⊕']};
 const cum=e=>{const c=[0];for(let i=2;i<e.length;i+=2)c.push(c.at(-1)+Math.hypot(e[i]-e[i-2],e[i+1]-e[i-1]));return c};
 const grid=new Map(),G=60;
+function joinUp(E){const at=new Map(),up=new Map(),mid=new Map(),top=n=>{while(up.has(n)&&up.get(n)!==n)n=up.get(n);return n};let nw=0;
+  E.forEach((e,i)=>{nw=Math.max(nw,e[0]+1,e[1]+1);let pv='';for(let k=0;k<e[2].length;k+=2){const q=e[2][k]+','+e[2][k+1];if(q===pv){if(k===e[2].length-2)at.get(q).at(-1)[1]=k;continue}pv=q;const l=at.get(q);l?l.push([i,k]):at.set(q,[[i,k]])}});const end=(i,k)=>k===0?E[i][0]:k===E[i][2].length-2?E[i][1]:null;
+  for(const l of at.values()){if(l.length<2)continue;const es=l.map(q=>end(...q)).filter(n=>n!==null);if(es.length===l.length&&new Set(es.map(top)).size<2)continue;const n=es.length?top(es[0]):nw++;for(const m of es)if(top(m)!==n)up.set(top(m),n);for(const [i,k] of l)if(end(i,k)===null)(mid.get(i)||mid.set(i,[]).get(i)).push([k,n])}
+  if(!mid.size&&!up.size)return E;return E.flatMap((e,i)=>{const o=[];let s=0,m=e[0];for(const [k,n] of (mid.get(i)||[]).sort((a,b)=>a[0]-b[0])){o.push([top(m),top(n),e[2].slice(s,k+2)]);s=k;m=n}o.push([top(m),top(e[1]),e[2].slice(s)]);return o}).filter(e=>e[2].length>3)}
 function build(){T.e=joinUp(T.e);adj=[];T.c=T.e.map((e,i)=>{const c=cum(e[2]);(adj[e[0]]??=[]).push([e[1],i,c.at(-1)]);(adj[e[1]]??=[]).push([e[0],i,c.at(-1)]);
   for(let k=0;k<e[2].length-2;k+=2){const g=((e[2][k]+e[2][k+2])/2/G|0)+','+((e[2][k+1]+e[2][k+3])/2/G|0);(grid.get(g)||grid.set(g,[]).get(g)).push([i,k])}return c})}
 function snap(x,y,max){let b=null,bd=max;const r=Math.ceil(max/G)+1,cx=x/G|0,cy=y/G|0;
