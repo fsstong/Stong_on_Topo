@@ -1,4 +1,4 @@
-// from the computer app's route page, unchanged
+// Copyright (C) 2026 Fredrick Stong. All rights reserved in this phone app.
 const MI=1609.344;let T,P,adj;
 const KIND={place:['Place','★'],start:['Start','►'],end:['End','■'],camp:['Camp','⌂'],water:['Water','≈'],junction:['Trail junction','Y'],bridge:['Bridge','∩'],ford:['Wet crossing','×≈'],pass:['Pass',')('],summit:['Summit','▲'],low:['Low point (valley, gorge)','▼'],view:['View','◉'],hazard:['Hazard','!'],parking:['Parking','P'],gps:['GPS point','⊕']};
 const cum=e=>{const c=[0];for(let i=2;i<e.length;i+=2)c.push(c.at(-1)+Math.hypot(e[i]-e[i-2],e[i+1]-e[i-1]));return c};
